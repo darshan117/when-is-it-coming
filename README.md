@@ -8,6 +8,19 @@ Fast food & brand expansion tracker.
 - Free deployment on Vercel
 - Managed by Expansion Tracker Bot
 
+## Local development
+```bash
+npm install
+npm run dev
+```
+
+## Checks
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
+
 ## Deploy
 1. Connect this repo to Vercel
 2. Deploy (free tier works perfectly)
