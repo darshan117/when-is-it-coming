@@ -1,12 +1,13 @@
 # When Is It Coming?
 
-Fast food & brand expansion tracker.
+Fast food and restaurant expansion tracker.
 
 ## Features
-- Country & city-based tracking
-- Personalized nearby suggestions
-- Free deployment on Vercel
-- Managed by Expansion Tracker Bot
+- Status-first cards with logos, countdowns, and milestone progress
+- City selector with local high-hype arrivals
+- Filters for status, origin region, and category
+- Verified news links on rumored, announced, and coming-soon stories
+- Brand and country pages for the full catalog
 
 ## Local development
 ```bash
