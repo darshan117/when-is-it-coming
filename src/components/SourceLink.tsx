@@ -6,7 +6,7 @@ export function SourceLink({ source }: { source: ExpansionSource }) {
       href={source.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex max-w-full items-center gap-1 rounded-full border border-line bg-background px-2.5 py-1 text-xs font-medium text-foreground/80 transition hover:border-foreground/20 hover:text-foreground"
+      className="inline-flex max-w-full items-center gap-1 border border-line bg-background px-2 py-1 font-mono text-[11px] text-foreground/80 transition hover:border-accent hover:text-foreground"
     >
       <span className="truncate">Read: {source.publisher}</span>
       <span aria-hidden>↗</span>

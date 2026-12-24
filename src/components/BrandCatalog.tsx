@@ -33,12 +33,12 @@ export function BrandCatalog() {
         </p>
       </div>
 
-      <div className="sticky top-[3.75rem] z-20 -mx-4 border-y border-line/80 bg-background/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
+      <div className="sticky top-[4.25rem] z-20 -mx-4 border-y border-line bg-background/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
         <input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search brands"
-          className="w-full rounded-2xl border border-line bg-card px-4 py-2.5 text-sm outline-none ring-accent/30 focus:ring-2"
+          className="w-full border border-line bg-card px-3 py-2.5 text-sm outline-none ring-accent/40 focus:ring-2"
         />
         <div className="mt-3 flex flex-wrap gap-2">
           {REGIONS.map((value) => (
@@ -46,8 +46,8 @@ export function BrandCatalog() {
               key={value}
               type="button"
               onClick={() => setRegion(value)}
-              className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
-                region === value ? 'bg-foreground text-background' : 'bg-card text-foreground/80 ring-1 ring-line'
+              className={`px-3 py-1.5 text-xs font-semibold transition ${
+                region === value ? 'bg-accent text-[var(--accent-ink)]' : 'border border-line bg-card text-foreground/80'
               }`}
             >
               {value === 'all' ? 'All origins' : ORIGIN_LABELS[value]}
@@ -56,23 +56,20 @@ export function BrandCatalog() {
         </div>
       </div>
 
-      <ul className="grid gap-4 md:grid-cols-2">
+      <ul className="grid gap-3 md:grid-cols-2">
         {filtered.map((brand) => {
           const openCount = brand.expansions.filter((item) => item.status === 'open').length;
           const upcoming = brand.expansions.filter((item) => item.status !== 'open' && item.status !== 'closed').length;
           return (
             <li key={brand.slug}>
-              <Link
-                href={`/brands/${brand.slug}`}
-                className="flex gap-4 rounded-3xl border border-line bg-card p-5 shadow-sm transition hover:border-foreground/20"
-              >
+              <Link href={`/brands/${brand.slug}`} className="panel flex gap-4 p-4 transition hover:border-accent/50">
                 <BrandLogo name={brand.name} src={brand.logo} color={brand.color} size={64} />
                 <span className="min-w-0">
                   <span className="block text-xl font-semibold tracking-tight">{brand.name}</span>
                   <span className="mt-1 block text-sm text-muted">
                     {brand.category} · {ORIGIN_LABELS[brand.originRegion]}
                   </span>
-                  <span className="mt-3 block text-sm leading-6 text-foreground/80">{brand.description}</span>
+                  <span className="mt-3 block text-sm leading-6 text-foreground/85">{brand.description}</span>
                   <span className="mt-3 block text-sm font-medium">
                     Open in {openCount} tracked {openCount === 1 ? 'country' : 'countries'}
                     {upcoming ? ` · ${upcoming} upcoming` : ''}

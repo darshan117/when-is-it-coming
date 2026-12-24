@@ -21,6 +21,8 @@ export function FeedExplorer() {
   const [region, setRegion] = useState<OriginRegion | 'all'>('all');
   const [category, setCategory] = useState('all');
 
+  const secretMenu = query.trim().toLowerCase() === 'secret menu';
+
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return items
@@ -28,7 +30,7 @@ export function FeedExplorer() {
       .filter((item) => (region === 'all' ? true : item.originRegion === region))
       .filter((item) => (category === 'all' ? true : item.category === category))
       .filter((item) => {
-        if (!needle) return true;
+        if (!needle || needle === 'secret menu') return true;
         return (
           item.brand.toLowerCase().includes(needle) ||
           item.country.toLowerCase().includes(needle) ||
@@ -46,7 +48,7 @@ export function FeedExplorer() {
 
   return (
     <section className="space-y-4">
-      <div className="sticky top-[3.75rem] z-20 -mx-4 border-y border-line/80 bg-background/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
+      <div className="sticky top-[4.25rem] z-20 -mx-4 border-y border-line bg-background/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
         <div className="grid gap-2 sm:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,0.8fr))]">
           <label className="sr-only" htmlFor="feed-search">
             Search brands, countries, or cities
@@ -56,7 +58,7 @@ export function FeedExplorer() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search brand, country, city, or note"
-            className="w-full rounded-2xl border border-line bg-card px-4 py-2.5 text-sm outline-none ring-accent/30 focus:ring-2"
+            className="w-full border border-line bg-card px-3 py-2.5 text-sm outline-none ring-accent/40 focus:ring-2"
           />
           <FilterSelect
             label="Status"
@@ -86,17 +88,23 @@ export function FeedExplorer() {
       </div>
 
       <div className="space-y-1">
-        <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">Full tracker</p>
+        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">Full tracker</p>
         <h2 className="text-2xl font-semibold tracking-tight">Every opening, rumor, and landing</h2>
         <p className="text-sm text-muted">
           {filtered.length} {filtered.length === 1 ? 'story' : 'stories'}
         </p>
       </div>
 
+      {secretMenu ? (
+        <p className="panel p-4 text-sm text-accent">
+          Secret menu: there is no hidden burger. There is a hidden reminder that rumored is not the same as open.
+        </p>
+      ) : null}
+
       {filtered.length === 0 ? (
-        <p className="rounded-3xl border border-line bg-card p-6 text-sm text-muted">No matching expansions. Try another filter.</p>
+        <p className="panel p-6 text-sm text-muted">No matching expansions. Try another filter.</p>
       ) : (
-        <div className="grid min-w-0 gap-4 lg:grid-cols-2">
+        <div className="grid min-w-0 gap-3 lg:grid-cols-2">
           {filtered.map((item) => (
             <ExpansionCard key={`${item.brandSlug}-${item.code}`} item={item} />
           ))}
@@ -123,7 +131,7 @@ function FilterSelect({
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="w-full rounded-2xl border border-line bg-card px-3 py-2.5 text-sm outline-none ring-accent/30 focus:ring-2"
+        className="w-full border border-line bg-card px-3 py-2.5 text-sm outline-none ring-accent/40 focus:ring-2"
       >
         {options.map((option) => (
           <option key={option.value} value={option.value}>

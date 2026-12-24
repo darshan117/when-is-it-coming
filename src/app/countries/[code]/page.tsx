@@ -40,7 +40,7 @@ export default async function CountryPage({
         <Link href="/countries" className="text-sm font-medium text-accent hover:underline">
           All countries
         </Link>
-        <p className="mt-4 text-sm font-medium uppercase tracking-[0.16em] text-muted">{country.code}</p>
+        <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">{country.code}</p>
         <h1 className="mt-2 text-4xl font-semibold tracking-tight">{country.country}</h1>
         <p className="mt-3 max-w-2xl text-muted">
           {country.expansions.length} tracked {country.expansions.length === 1 ? 'brand' : 'brands'} in this market.
@@ -53,7 +53,7 @@ export default async function CountryPage({
         return (
           <section key={status} className="space-y-3">
             <h2 className="text-lg font-semibold tracking-tight">{STATUS_LABELS[status]}</h2>
-            <div className="grid gap-4">
+            <div className="grid gap-3">
               {items.map((item) => (
                 <ExpansionCard key={`${item.brandSlug}-${item.code}`} item={item} />
               ))}

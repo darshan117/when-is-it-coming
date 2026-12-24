@@ -20,12 +20,11 @@ export function BrandLogo({
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase() ?? '')
     .join('');
-  const width = Math.round(size * 1.55);
 
   return (
     <span
-      className="relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-line bg-white shadow-sm"
-      style={{ width, height: size }}
+      className="logo-tile relative inline-flex shrink-0 items-center justify-center overflow-hidden"
+      style={{ width: Math.round(size * 1.7), height: size }}
     >
       {failed ? (
         <span
@@ -41,9 +40,9 @@ export function BrandLogo({
         <img
           src={src}
           alt={`${name} logo`}
-          width={width}
+          width={size}
           height={size}
-          className="h-[78%] w-[86%] object-contain"
+          className="h-[78%] w-[78%] object-contain"
           onError={() => setFailed(true)}
         />
       )}

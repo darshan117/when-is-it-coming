@@ -31,6 +31,11 @@ function persistCity(slug: string) {
 
 export function CityTracker() {
   const storedSlug = useSyncExternalStore(subscribe, getCitySlug, getServerCitySlug);
+  const hydrated = useSyncExternalStore(
+    () => () => undefined,
+    () => true,
+    () => false,
+  );
   const [query, setQuery] = useState('');
 
   const selectedCity = cities.find((city) => city.slug === storedSlug) ?? cities.find((city) => city.slug === DEFAULT_CITY)!;
@@ -61,13 +66,25 @@ export function CityTracker() {
   const otherArrivals = arriving.filter((item) => !highlightedKeys.has(`${item.brandSlug}-${item.code}`));
   const alreadyOpen = nearby.filter((item) => item.status === 'open');
 
+  if (!hydrated) {
+    return (
+      <section className="grid gap-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]" aria-busy="true">
+        <div className="panel h-80 animate-pulse" />
+        <div className="space-y-3">
+          <div className="panel h-28 animate-pulse" />
+          <div className="panel h-28 animate-pulse" />
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="grid gap-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
-      <div className="rounded-3xl border border-line bg-card p-5 shadow-sm">
-        <p className="text-sm font-medium uppercase tracking-[0.18em] text-accent">Your city</p>
+      <div className="panel p-4">
+        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">Your city</p>
         <h2 className="mt-2 text-2xl font-semibold tracking-tight">{selectedCity.name}</h2>
         <p className="text-sm text-muted">{selectedCity.country}</p>
-        <p className="mt-3 text-sm leading-6 text-foreground/80">{selectedCity.vibe}</p>
+        <p className="mt-3 text-sm leading-6 text-foreground/85">{selectedCity.vibe}</p>
 
         <label className="mt-5 block text-sm font-medium" htmlFor="city-search">
           Find a city
@@ -77,7 +94,7 @@ export function CityTracker() {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search city or country"
-          className="mt-2 w-full rounded-2xl border border-line bg-background px-3 py-2 text-sm outline-none ring-accent/30 focus:ring-2"
+          className="mt-2 w-full border border-line bg-background px-3 py-2 text-sm outline-none ring-accent/40 focus:ring-2"
         />
 
         <ul className="mt-3 max-h-80 space-y-1 overflow-auto pr-1">
@@ -99,11 +116,7 @@ export function CityTracker() {
 
       <div className="space-y-6">
         {highlighted.length > 0 ? (
-          <NearbyGroup
-            title={`High-hype for ${selectedCity.name}`}
-            empty=""
-            items={highlighted}
-          />
+          <NearbyGroup title={`High-hype for ${selectedCity.name}`} empty="" items={highlighted} />
         ) : null}
         <NearbyGroup
           title={highlighted.length > 0 ? `Also coming to ${selectedCity.country}` : `Coming to ${selectedCity.country}`}
@@ -133,12 +146,12 @@ function CityButton({
     <button
       type="button"
       onClick={onSelect}
-      className={`flex w-full items-center justify-between rounded-2xl px-3 py-2 text-left text-sm transition ${
-        selected ? 'bg-foreground text-background' : 'hover:bg-background'
+      className={`flex w-full items-center justify-between px-3 py-2 text-left text-sm transition ${
+        selected ? 'bg-accent text-[var(--accent-ink)]' : 'hover:bg-background'
       }`}
     >
       <span className="font-medium">{city.name}</span>
-      <span className={selected ? 'text-background/70' : 'text-muted'}>{city.code}</span>
+      <span className={selected ? 'text-[var(--accent-ink)]/70' : 'text-muted'}>{city.code}</span>
     </button>
   );
 }
@@ -156,7 +169,7 @@ function NearbyGroup({
     <div className="space-y-3">
       <h3 className="text-lg font-semibold tracking-tight">{title}</h3>
       {items.length === 0 ? (
-        empty ? <p className="rounded-3xl border border-line bg-card p-5 text-sm text-muted">{empty}</p> : null
+        empty ? <p className="panel p-4 text-sm text-muted">{empty}</p> : null
       ) : (
         <div className="grid gap-3">
           {items.map((item) => (

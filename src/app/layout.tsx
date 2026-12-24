@@ -1,16 +1,26 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Bebas_Neue, IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google';
+import { EasterEggs } from '@/components/EasterEggs';
+import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import './globals.css';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const ibmSans = IBM_Plex_Sans({
+  variable: '--font-ibm-sans',
   subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
 });
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+const ibmMono = IBM_Plex_Mono({
+  variable: '--font-ibm-mono',
   subsets: ['latin'],
+  weight: ['400', '500'],
+});
+
+const bebas = Bebas_Neue({
+  variable: '--font-bebas',
+  subsets: ['latin'],
+  weight: '400',
 });
 
 export const metadata: Metadata = {
@@ -18,21 +28,20 @@ export const metadata: Metadata = {
     default: 'When Is It Coming?',
     template: '%s · When Is It Coming?',
   },
-  description: 'Track when fast-food and restaurant brands open in your country and city, with logos, countdowns, and source links.',
+  description: 'Track when fast-food and restaurant brands open in your country and city, with logos, countdowns, maps, and menu comparisons.',
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${ibmSans.variable} ${ibmMono.variable} ${bebas.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <SiteHeader />
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">{children}</main>
-        <footer className="border-t border-line/80 px-4 py-6 text-center text-sm text-muted">
-          Rumored, announced, and coming-soon stories link to the reporting behind them.
-        </footer>
+        <SiteFooter />
+        <EasterEggs />
       </body>
     </html>
   );

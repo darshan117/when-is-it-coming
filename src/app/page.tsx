@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { CityTracker } from '@/components/CityTracker';
 import { DiscoveryBand } from '@/components/DiscoveryBand';
 import { FeedExplorer } from '@/components/FeedExplorer';
@@ -11,21 +12,30 @@ export default function HomePage() {
 
   return (
     <div className="space-y-12">
-      <section className="max-w-3xl">
-        <p className="text-sm font-medium uppercase tracking-[0.2em] text-accent">Expansion tracker</p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
-          See which brands are already nearby, and which ones are still on the way.
-        </h1>
-        <p className="mt-4 text-lg leading-8 text-muted">
-          Status comes first. Then the city, the countdown, and the article that backs it up.
-          Pick a city, scan the bands, and keep scrolling.
-        </p>
-      </section>
-
-      <section className="grid gap-3 sm:grid-cols-3">
-        <StatCard label="Brands tracked" value={stats.brandCount} />
-        <StatCard label="Countries tracked" value={stats.countryCount} />
-        <StatCard label="Upcoming launches" value={stats.upcomingCount} />
+      <section className="grid gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.8fr)] lg:items-end">
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-accent">Expansion tracker</p>
+          <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+            See which brands are already nearby, and which ones are still on the way.
+          </h1>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
+            Status comes first. Then the city, the countdown, and the article that backs it up.
+            Use the map for the closest restaurant, or compare a menu across countries.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <Link href="/map" className="bg-accent px-4 py-2 text-sm font-semibold text-[var(--accent-ink)]">
+              Find nearby restaurants
+            </Link>
+            <Link href="/menus" className="border border-line px-4 py-2 text-sm font-semibold hover:border-accent">
+              Compare menus
+            </Link>
+          </div>
+        </div>
+        <section className="grid gap-px bg-line sm:grid-cols-3 lg:grid-cols-1">
+          <StatCard label="Brands tracked" value={stats.brandCount} />
+          <StatCard label="Countries tracked" value={stats.countryCount} />
+          <StatCard label="Upcoming launches" value={stats.upcomingCount} />
+        </section>
       </section>
 
       <CityTracker />
@@ -41,9 +51,9 @@ export default function HomePage() {
 
 function StatCard({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-3xl border border-line bg-card px-5 py-4 shadow-sm">
-      <p className="text-sm text-muted">{label}</p>
-      <p className="mt-1 text-3xl font-semibold tracking-tight">{value}</p>
+    <div className="bg-card px-4 py-4">
+      <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">{label}</p>
+      <p className="mt-1 font-display text-4xl tracking-wide">{value}</p>
     </div>
   );
 }
