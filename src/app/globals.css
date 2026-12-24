@@ -1,12 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f6f1e8;
-  --foreground: #1c1915;
-  --card: #fffdf8;
-  --muted: #6b6258;
-  --line: #e4d9c8;
-  --accent: #c2410c;
+  --background: #0c0d10;
+  --foreground: #eceae4;
+  --card: #14161c;
+  --muted: #9aa3b2;
+  --line: #2a303c;
+  --accent: #f0b429;
+  --accent-ink: #1a1404;
+  --ok: #7dcea0;
 }
 
 @theme inline {
@@ -16,8 +18,9 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-ibm-sans);
+  --font-mono: var(--font-ibm-mono);
+  --font-display: var(--font-bebas);
 }
 
 html {
@@ -27,14 +30,39 @@ html {
 
 body {
   background:
-    radial-gradient(circle at top left, rgba(194, 65, 12, 0.08), transparent 32%),
-    radial-gradient(circle at top right, rgba(107, 45, 145, 0.08), transparent 28%),
+    linear-gradient(180deg, rgba(240, 180, 41, 0.05), transparent 18rem),
     var(--background);
-  background-attachment: fixed;
   color: var(--foreground);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-ibm-sans), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01" on, "kern" on;
 }
 
 ::selection {
-  background: rgba(194, 65, 12, 0.18);
+  background: rgba(240, 180, 41, 0.28);
+}
+
+.font-display {
+  font-family: var(--font-bebas), Impact, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #232833 0%, #3a4252 50%, #232833 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+.logo-tile {
+  background: #f7f5ef;
+  border: 1px solid #d9d3c5;
 }

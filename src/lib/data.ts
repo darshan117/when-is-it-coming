@@ -734,7 +734,7 @@ export const brands: Brand[] = [
     globalLocations: 2770,
     countriesCount: 2,
     color: '#005EB8',
-    logo: '/logos/greggs.png',
+    logo: '/logos/greggs.svg',
     description: 'The UK bakery chain that opened its first overseas shop in 18 years at Tenerife South.',
     expansions: [
       { country: 'United Kingdom', code: 'GB', status: 'open', firstOpened: '1939', locations: 2770, firstLocation: 'Newcastle' },

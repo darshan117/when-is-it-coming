@@ -21,11 +21,8 @@ export default function CountriesPage() {
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {countries.map((country) => (
           <li key={country.code}>
-            <Link
-              href={`/countries/${country.code.toLowerCase()}`}
-              className="block rounded-3xl border border-line bg-card p-5 shadow-sm transition hover:border-foreground/20"
-            >
-              <p className="text-sm font-medium uppercase tracking-[0.16em] text-muted">{country.code}</p>
+            <Link href={`/countries/${country.code.toLowerCase()}`} className="panel block p-4 transition hover:border-accent/50">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">{country.code}</p>
               <h2 className="mt-2 text-xl font-semibold tracking-tight">{country.country}</h2>
               <p className="mt-2 text-sm text-muted">
                 {country.openCount} open · {country.upcomingCount} upcoming · {country.trackedCount} tracked
