@@ -1,28 +1,49 @@
 import type { Metadata } from 'next';
 import { MenuCompare } from '@/components/MenuCompare';
+import { getMenuBrand, getMenuMarket } from '@/lib/menus';
 
-export const metadata: Metadata = {
-  title: 'Menu comparison',
-  description: 'Compare a brand menu across countries, with verified food photos where they exist.',
-};
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ brand?: string; left?: string; right?: string }>;
+}): Promise<Metadata> {
+  const params = await searchParams;
+  const brand = getMenuBrand(params.brand);
+  const left = getMenuMarket(brand, params.left ?? brand.duels[0]?.left);
+  const right = getMenuMarket(brand, params.right ?? brand.duels[0]?.right);
+  const title = `${brand.name}: ${left.country} vs ${right.country}`;
+  const description = brand.hook;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+    },
+  };
+}
 
 export default async function MenusPage({
   searchParams,
 }: {
-  searchParams: Promise<{ brand?: string }>;
+  searchParams: Promise<{ brand?: string; left?: string; right?: string }>;
 }) {
-  const { brand } = await searchParams;
+  const { brand, left, right } = await searchParams;
 
   return (
     <div className="space-y-6">
       <div>
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">Menus</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight">Compare a menu across countries</h1>
-        <p className="mt-2 max-w-2xl text-muted">
-          Each card uses an official menu source. If a verified photo is missing, the card says so.
+        <h1 className="mt-2 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+          Same brand. Different country. Completely different order.
+        </h1>
+        <p className="mt-3 max-w-2xl text-base leading-7 text-muted">
+          Pick two countries and look for the exclusive, the local twist, and the item one menu does not list.
+          Share the exact comparison. Every claim links to an official source.
         </p>
       </div>
-      <MenuCompare initialBrand={brand} />
+      <MenuCompare initialBrand={brand} initialLeft={left} initialRight={right} />
     </div>
   );
 }

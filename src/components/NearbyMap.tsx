@@ -136,7 +136,7 @@ export function NearbyMap({ googleMapsConfigured }: { googleMapsConfigured: bool
             zoom: 13,
             disableDefaultUI: true,
             zoomControl: true,
-            styles: DARK_MAP_STYLE,
+            styles: LIGHT_MAP_STYLE,
           });
         }
         markersRef.current.forEach((marker) => marker.setMap(null));
@@ -335,11 +335,11 @@ async function googleNearby(
   });
 }
 
-const DARK_MAP_STYLE = [
-  { elementType: 'geometry', stylers: [{ color: '#1b1e27' }] },
-  { elementType: 'labels.text.fill', stylers: [{ color: '#c5c0b5' }] },
-  { elementType: 'labels.text.stroke', stylers: [{ color: '#1b1e27' }] },
-  { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#2a303c' }] },
-  { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#0c0d10' }] },
-  { featureType: 'poi', elementType: 'geometry', stylers: [{ color: '#22262f' }] },
+const LIGHT_MAP_STYLE = [
+  { elementType: 'geometry', stylers: [{ color: '#f6f0e6' }] },
+  { elementType: 'labels.text.fill', stylers: [{ color: '#5c5348' }] },
+  { elementType: 'labels.text.stroke', stylers: [{ color: '#fffdf8' }] },
+  { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#efe4d4' }] },
+  { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#d7e4ea' }] },
+  { featureType: 'poi', elementType: 'geometry', stylers: [{ color: '#efe6d8' }] },
 ];

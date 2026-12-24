@@ -27,7 +27,7 @@ export function CountdownBadge({ targetDate }: { targetDate?: string }) {
   if (!label) return null;
 
   return (
-    <span className="inline-flex items-center bg-amber-950 px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-amber-200 ring-1 ring-amber-800">
+    <span className="inline-flex items-center bg-amber-100 px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-amber-950 ring-1 ring-amber-300">
       {label}
     </span>
   );

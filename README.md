@@ -6,7 +6,8 @@ Fast food and restaurant expansion tracker.
 - Status-first cards with logos, countdowns, and milestone progress
 - City selector with local high-hype arrivals
 - Nearby map: enter a location or use your position to find restaurants such as the closest Taco Bell
-- Menu comparison across countries, with verified photos where they exist
+- Menu comparison across countries, with exclusive items, local twists, missing items, and verified photos where they exist
+- Shareable links for a specific menu comparison or upcoming opening
 - Filters for status, origin region, and category
 - Verified news links on rumored, announced, and coming-soon stories
 - Brand and country pages for the full catalog

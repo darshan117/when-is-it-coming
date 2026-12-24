@@ -68,7 +68,7 @@ export function CityTracker() {
 
   if (!hydrated) {
     return (
-      <section className="grid gap-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]" aria-busy="true">
+      <section className="grid items-start gap-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]" aria-busy="true">
         <div className="panel h-80 animate-pulse" />
         <div className="space-y-3">
           <div className="panel h-28 animate-pulse" />
@@ -79,7 +79,7 @@ export function CityTracker() {
   }
 
   return (
-    <section className="grid gap-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
+    <section className="grid items-start gap-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
       <div className="panel p-4">
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">Your city</p>
         <h2 className="mt-2 text-2xl font-semibold tracking-tight">{selectedCity.name}</h2>

@@ -4,7 +4,7 @@ import { MilestoneProgress } from '@/components/MilestoneProgress';
 import { SourceList } from '@/components/SourceLink';
 import { StatusBadge } from '@/components/StatusBadge';
 import { CountdownBadge, OpenedCue } from '@/components/TimeCues';
-import type { FeedItem } from '@/lib/data';
+import { comingPath, type FeedItem } from '@/lib/data';
 import { formatExactDate } from '@/lib/time';
 
 export function ExpansionCard({
@@ -46,6 +46,9 @@ export function ExpansionCard({
           {item.notes ? <p className="mt-2 text-sm leading-6 text-foreground/85">{item.notes}</p> : null}
           {upcoming ? <MilestoneProgress expansion={item} /> : null}
           <SourceList sources={item.sources} />
+          <Link href={comingPath(item.brandSlug, item.code)} className="mt-3 inline-flex text-sm font-medium text-accent hover:underline">
+            Share this {item.status === 'open' ? 'landing' : 'opening'}
+          </Link>
         </div>
       </div>
     </article>
