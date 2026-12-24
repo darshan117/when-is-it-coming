@@ -24,11 +24,17 @@ const bebas = Bebas_Neue({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://when-is-it-coming.vercel.app'),
   title: {
     default: 'When Is It Coming?',
     template: '%s · When Is It Coming?',
   },
   description: 'Track when fast-food and restaurant brands open in your country and city, with logos, countdowns, maps, and menu comparisons.',
+  openGraph: {
+    title: 'When Is It Coming?',
+    description: 'See which brands are already nearby, which ones are still on the way, and how the same menu changes by country.',
+    type: 'website',
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

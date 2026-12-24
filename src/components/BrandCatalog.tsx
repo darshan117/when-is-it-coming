@@ -33,7 +33,7 @@ export function BrandCatalog() {
         </p>
       </div>
 
-      <div className="sticky top-[4.25rem] z-20 -mx-4 border-y border-line bg-background/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
+      <div className="sticky top-[4.25rem] z-20 border border-line bg-[#fff8ee]/95 px-4 py-3 backdrop-blur">
         <input
           value={query}
           onChange={(event) => setQuery(event.target.value)}

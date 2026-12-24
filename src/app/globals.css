@@ -1,14 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0c0d10;
-  --foreground: #eceae4;
-  --card: #14161c;
-  --muted: #9aa3b2;
-  --line: #2a303c;
-  --accent: #f0b429;
-  --accent-ink: #1a1404;
-  --ok: #7dcea0;
+  --background: #f6f0e6;
+  --foreground: #1c1712;
+  --card: #fffdf8;
+  --muted: #6d6358;
+  --line: #e4d8c6;
+  --accent: #c98412;
+  --accent-ink: #1c1406;
+  --ok: #1f7a4d;
+  --shadow: 0 18px 40px rgba(72, 48, 16, 0.08);
 }
 
 @theme inline {
@@ -26,19 +27,24 @@
 html {
   scroll-behavior: smooth;
   overflow-x: clip;
+  color-scheme: light;
+  background: var(--background);
 }
 
 body {
   background:
-    linear-gradient(180deg, rgba(240, 180, 41, 0.05), transparent 18rem),
+    radial-gradient(circle at top left, rgba(201, 132, 18, 0.14), transparent 28rem),
+    radial-gradient(circle at top right, rgba(196, 92, 38, 0.07), transparent 22rem),
     var(--background);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
   color: var(--foreground);
   font-family: var(--font-ibm-sans), ui-sans-serif, system-ui, sans-serif;
   font-feature-settings: "ss01" on, "kern" on;
 }
 
 ::selection {
-  background: rgba(240, 180, 41, 0.28);
+  background: rgba(201, 132, 18, 0.24);
 }
 
 .font-display {
@@ -49,10 +55,11 @@ body {
 .panel {
   border: 1px solid var(--line);
   background: var(--card);
+  box-shadow: var(--shadow);
 }
 
 .skeleton {
-  background: linear-gradient(90deg, #232833 0%, #3a4252 50%, #232833 100%);
+  background: linear-gradient(90deg, #efe4d4 0%, #f8f1e6 50%, #efe4d4 100%);
   background-size: 200% 100%;
   animation: shimmer 1.2s ease-in-out infinite;
 }
@@ -63,6 +70,13 @@ body {
 }
 
 .logo-tile {
-  background: #f7f5ef;
-  border: 1px solid #d9d3c5;
+  background: #fffdf8;
+  border: 1px solid #e4d8c6;
+}
+
+.food-fallback {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 214, 140, 0.7), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(214, 92, 48, 0.18), transparent 42%),
+    linear-gradient(160deg, #fff6e8, #f3e2c8);
 }

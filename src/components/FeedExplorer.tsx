@@ -48,7 +48,7 @@ export function FeedExplorer() {
 
   return (
     <section className="space-y-4">
-      <div className="sticky top-[4.25rem] z-20 -mx-4 border-y border-line bg-background/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
+      <div className="sticky top-[4.25rem] z-20 -mx-4 border-y border-line bg-[#fff8ee]/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
         <div className="grid gap-2 sm:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,0.8fr))]">
           <label className="sr-only" htmlFor="feed-search">
             Search brands, countries, or cities

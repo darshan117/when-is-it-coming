@@ -8,7 +8,7 @@ export function EasterEggs() {
   const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => {
-    console.info('%cWHEN IS IT COMING?', 'color:#f0b429;font-weight:700');
+    console.info('%cWHEN IS IT COMING?', 'color:#c98412;font-weight:700');
     console.info('Hidden details: click the ? in the wordmark, type iddqd, or enter the old arrow code.');
 
     let konamiIndex = 0;

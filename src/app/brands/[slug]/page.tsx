@@ -6,7 +6,7 @@ import { MilestoneProgress } from '@/components/MilestoneProgress';
 import { SourceList } from '@/components/SourceLink';
 import { StatusBadge } from '@/components/StatusBadge';
 import { CountdownBadge, OpenedCue } from '@/components/TimeCues';
-import { ORIGIN_LABELS, brands, getBrand } from '@/lib/data';
+import { ORIGIN_LABELS, brands, comingPath, getBrand } from '@/lib/data';
 import { getMenuComparisons } from '@/lib/menus';
 import { formatExactDate } from '@/lib/time';
 
@@ -97,6 +97,9 @@ export default async function BrandPage({
               {expansion.notes ? <p className="mt-2 text-sm leading-6 text-foreground/85">{expansion.notes}</p> : null}
               <MilestoneProgress expansion={expansion} />
               <SourceList sources={expansion.sources} />
+              <Link href={comingPath(brand.slug, expansion.code)} className="mt-3 inline-flex text-sm font-medium text-accent hover:underline">
+                Share this {expansion.status === 'open' ? 'landing' : 'opening'}
+              </Link>
             </li>
           ))}
         </ul>

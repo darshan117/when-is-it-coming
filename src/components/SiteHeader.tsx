@@ -16,7 +16,7 @@ export function SiteHeader() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-background/92 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b border-line bg-[#fff8ee]/92 backdrop-blur">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <SiteLogo />
         <nav className="flex items-center gap-0.5 overflow-x-auto text-sm font-medium">

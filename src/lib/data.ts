@@ -1349,6 +1349,15 @@ export function getFeedItems(): FeedItem[] {
   );
 }
 
+export function getFeedItem(brandSlug: string, code: string) {
+  const normalized = code.toUpperCase();
+  return getFeedItems().find((item) => item.brandSlug === brandSlug && item.code === normalized);
+}
+
+export function comingPath(brandSlug: string, code: string) {
+  return `/coming/${brandSlug}/${code.toLowerCase()}`;
+}
+
 export function getTrackerStats() {
   const items = getFeedItems();
   const countries = new Set(items.map((item) => item.code));
