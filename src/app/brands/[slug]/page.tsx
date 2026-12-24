@@ -1,8 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { BrandLogo } from '@/components/BrandLogo';
+import { MilestoneProgress } from '@/components/MilestoneProgress';
+import { SourceList } from '@/components/SourceLink';
 import { StatusBadge } from '@/components/StatusBadge';
-import { brands, getBrand } from '@/lib/data';
+import { CountdownBadge, OpenedCue } from '@/components/TimeCues';
+import { ORIGIN_LABELS, brands, getBrand } from '@/lib/data';
+import { formatExactDate } from '@/lib/time';
 
 export function generateStaticParams() {
   return brands.map((brand) => ({ slug: brand.slug }));
@@ -37,58 +42,61 @@ export default async function BrandPage({
         <Link href="/brands" className="text-sm font-medium text-accent hover:underline">
           All brands
         </Link>
-        <span className="mt-4 block h-1.5 w-14 rounded-full" style={{ backgroundColor: brand.color }} />
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight">{brand.name}</h1>
-        <p className="mt-3 max-w-3xl text-lg leading-8 text-muted">{brand.description}</p>
+        <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center">
+          <BrandLogo name={brand.name} src={brand.logo} color={brand.color} size={88} />
+          <div>
+            <p className="text-sm font-medium uppercase tracking-[0.16em] text-muted">
+              {ORIGIN_LABELS[brand.originRegion]} · {brand.category}
+            </p>
+            <h1 className="mt-1 text-4xl font-semibold tracking-tight">{brand.name}</h1>
+            <p className="mt-3 max-w-3xl text-lg leading-8 text-muted">{brand.description}</p>
+          </div>
+        </div>
       </div>
 
       <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat label="Category" value={brand.category} />
         <Stat label="Founded" value={String(brand.founded)} />
         <Stat label="Headquarters" value={brand.headquarters} />
         <Stat label="Global locations" value={brand.globalLocations.toLocaleString()} />
+        <Stat label="Brand footprint" value={`${brand.countriesCount} countries`} />
       </dl>
 
-      <section className="overflow-hidden rounded-3xl border border-line bg-card shadow-sm">
-        <div className="border-b border-line px-5 py-4">
-          <h2 className="text-lg font-semibold tracking-tight">Country tracker</h2>
-        </div>
-        <ul className="divide-y divide-line">
+      <section className="space-y-4">
+        <h2 className="text-lg font-semibold tracking-tight">Country tracker</h2>
+        <ul className="grid gap-4">
           {brand.expansions.map((expansion) => (
-            <li key={expansion.code} className="grid gap-3 px-5 py-4 md:grid-cols-[10rem_1fr_auto] md:items-center">
-              <Link href={`/countries/${expansion.code.toLowerCase()}`} className="font-medium hover:underline">
-                {expansion.country}
-              </Link>
-              <p className="text-sm text-muted">
-                {[
-                  expansion.firstOpened ? `First opened ${formatOpened(expansion.firstOpened)}` : null,
-                  expansion.locations ? `${expansion.locations.toLocaleString()} locations` : null,
-                  expansion.firstLocation,
-                  expansion.menuQuirks,
-                  expansion.notes,
-                ]
-                  .filter(Boolean)
-                  .join(' · ') || 'No extra notes yet'}
-              </p>
-              <StatusBadge status={expansion.status} />
+            <li key={expansion.code} className="rounded-3xl border border-line bg-card p-5 shadow-sm">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <Link href={`/countries/${expansion.code.toLowerCase()}`} className="text-lg font-semibold hover:underline">
+                    {expansion.country}
+                  </Link>
+                  <p className="mt-1 text-sm text-muted">
+                    {[
+                      expansion.firstLocation,
+                      expansion.locations ? `${expansion.locations.toLocaleString()} locations` : null,
+                      expansion.menuQuirks,
+                    ]
+                      .filter(Boolean)
+                      .join(' · ') || 'No extra location notes yet'}
+                  </p>
+                </div>
+                <StatusBadge status={expansion.status} />
+              </div>
+              <div className="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted">
+                {expansion.targetDate ? <CountdownBadge targetDate={expansion.targetDate} /> : null}
+                {expansion.status === 'open' ? <OpenedCue firstOpened={expansion.firstOpened} /> : null}
+                {expansion.targetDate ? <span>{formatExactDate(expansion.targetDate)}</span> : null}
+              </div>
+              {expansion.notes ? <p className="mt-2 text-sm leading-6 text-foreground/80">{expansion.notes}</p> : null}
+              <MilestoneProgress expansion={expansion} />
+              <SourceList sources={expansion.sources} />
             </li>
           ))}
         </ul>
       </section>
     </div>
   );
-}
-
-function formatOpened(value: string) {
-  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
-    return new Date(`${value}T00:00:00Z`).toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
-      timeZone: 'UTC',
-    });
-  }
-  return value;
 }
 
 function Stat({ label, value }: { label: string; value: string }) {

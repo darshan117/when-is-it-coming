@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     default: 'When Is It Coming?',
     template: '%s · When Is It Coming?',
   },
-  description: 'Track when fast-food and restaurant brands open in your country and city.',
+  description: 'Track when fast-food and restaurant brands open in your country and city, with logos, countdowns, and source links.',
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
@@ -31,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <SiteHeader />
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">{children}</main>
         <footer className="border-t border-line/80 px-4 py-6 text-center text-sm text-muted">
-          Expansion data lives in <code>src/lib/data.ts</code> and can be updated by pull request.
+          Rumored, announced, and coming-soon stories link to the reporting behind them.
         </footer>
       </body>
     </html>

@@ -15,7 +15,7 @@ export default function CountriesPage() {
       <div>
         <h1 className="text-3xl font-semibold tracking-tight">Countries</h1>
         <p className="mt-2 max-w-2xl text-muted">
-          Country pages group every tracked brand by status so you can scan a market at a glance.
+          {countries.length} markets. Each page groups brands by status, with logos and source links.
         </p>
       </div>
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -28,7 +28,7 @@ export default function CountriesPage() {
               <p className="text-sm font-medium uppercase tracking-[0.16em] text-muted">{country.code}</p>
               <h2 className="mt-2 text-xl font-semibold tracking-tight">{country.country}</h2>
               <p className="mt-2 text-sm text-muted">
-                {country.openCount} open · {country.trackedCount} tracked brands
+                {country.openCount} open · {country.upcomingCount} upcoming · {country.trackedCount} tracked
               </p>
             </Link>
           </li>

@@ -1,9 +1,8 @@
 'use client';
 
-import Link from 'next/link';
 import { useMemo, useState, useSyncExternalStore } from 'react';
-import { StatusBadge } from '@/components/StatusBadge';
-import { cities, getNearbyForCountry, type City } from '@/lib/data';
+import { ExpansionCard } from '@/components/ExpansionCard';
+import { cities, getNearbyForCountry, type City, type FeedItem } from '@/lib/data';
 
 const STORAGE_KEY = 'when-is-it-coming:city';
 const DEFAULT_CITY = 'cologne';
@@ -46,9 +45,21 @@ export function CityTracker() {
     );
   }, [query]);
 
-  const nearby = getNearbyForCountry(selectedCity.code);
-  const arriving = nearby.filter((item) => item.expansion.status !== 'open');
-  const alreadyOpen = nearby.filter((item) => item.expansion.status === 'open');
+  const nearby = getNearbyForCountry(selectedCity.code).map(({ brand, expansion }) => ({
+    ...expansion,
+    brand: brand.name,
+    brandSlug: brand.slug,
+    color: brand.color,
+    logo: brand.logo,
+    category: brand.category,
+    originRegion: brand.originRegion,
+  })) satisfies FeedItem[];
+
+  const arriving = nearby.filter((item) => item.status !== 'open' && item.status !== 'closed');
+  const highlighted = arriving.filter((item) => selectedCity.highlightRegions.includes(item.originRegion));
+  const highlightedKeys = new Set(highlighted.map((item) => `${item.brandSlug}-${item.code}`));
+  const otherArrivals = arriving.filter((item) => !highlightedKeys.has(`${item.brandSlug}-${item.code}`));
+  const alreadyOpen = nearby.filter((item) => item.status === 'open');
 
   return (
     <section className="grid gap-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
@@ -56,6 +67,7 @@ export function CityTracker() {
         <p className="text-sm font-medium uppercase tracking-[0.18em] text-accent">Your city</p>
         <h2 className="mt-2 text-2xl font-semibold tracking-tight">{selectedCity.name}</h2>
         <p className="text-sm text-muted">{selectedCity.country}</p>
+        <p className="mt-3 text-sm leading-6 text-foreground/80">{selectedCity.vibe}</p>
 
         <label className="mt-5 block text-sm font-medium" htmlFor="city-search">
           Find a city
@@ -86,15 +98,22 @@ export function CityTracker() {
       </div>
 
       <div className="space-y-6">
+        {highlighted.length > 0 ? (
+          <NearbyGroup
+            title={`High-hype for ${selectedCity.name}`}
+            empty=""
+            items={highlighted}
+          />
+        ) : null}
         <NearbyGroup
-          title={`Coming to ${selectedCity.country}`}
-          empty={`No tracked brands are currently marked as arriving in ${selectedCity.country}.`}
-          items={arriving}
+          title={highlighted.length > 0 ? `Also coming to ${selectedCity.country}` : `Coming to ${selectedCity.country}`}
+          empty={highlighted.length > 0 ? `No other tracked brands are marked as arriving in ${selectedCity.country}.` : `No tracked brands are currently marked as arriving in ${selectedCity.country}.`}
+          items={highlighted.length > 0 ? otherArrivals : arriving}
         />
         <NearbyGroup
           title={`Already open in ${selectedCity.country}`}
           empty={`No tracked brands are marked open in ${selectedCity.country} yet.`}
-          items={alreadyOpen}
+          items={alreadyOpen.slice(0, 8)}
         />
       </div>
     </section>
@@ -131,31 +150,19 @@ function NearbyGroup({
 }: {
   title: string;
   empty: string;
-  items: ReturnType<typeof getNearbyForCountry>;
+  items: FeedItem[];
 }) {
   return (
-    <div className="rounded-3xl border border-line bg-card p-5 shadow-sm">
+    <div className="space-y-3">
       <h3 className="text-lg font-semibold tracking-tight">{title}</h3>
       {items.length === 0 ? (
-        <p className="mt-3 text-sm text-muted">{empty}</p>
+        empty ? <p className="rounded-3xl border border-line bg-card p-5 text-sm text-muted">{empty}</p> : null
       ) : (
-        <ul className="mt-4 divide-y divide-line">
-          {items.map(({ brand, expansion }) => (
-            <li key={brand.slug} className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <Link href={`/brands/${brand.slug}`} className="font-medium hover:underline">
-                  {brand.name}
-                </Link>
-                <p className="text-sm text-muted">
-                  {brand.category}
-                  {expansion.firstLocation ? ` · ${expansion.firstLocation}` : ''}
-                  {expansion.notes ? ` · ${expansion.notes}` : ''}
-                </p>
-              </div>
-              <StatusBadge status={expansion.status} />
-            </li>
+        <div className="grid gap-3">
+          {items.map((item) => (
+            <ExpansionCard key={`${item.brandSlug}-${item.code}`} item={item} compact />
           ))}
-        </ul>
+        </div>
       )}
     </div>
   );
