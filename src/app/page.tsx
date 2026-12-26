@@ -1,6 +1,9 @@
+import { Suspense } from 'react';
 import Link from 'next/link';
+import { AddToCalendar } from '@/components/AddToCalendar';
 import { BrandLogo } from '@/components/BrandLogo';
 import { CityTracker } from '@/components/CityTracker';
+import { CountryHome } from '@/components/CountryHome';
 import { DiscoveryBand } from '@/components/DiscoveryBand';
 import { FeedExplorer } from '@/components/FeedExplorer';
 import { ShareButton } from '@/components/ShareButton';
@@ -47,7 +50,19 @@ export default function HomePage() {
         </section>
       </section>
 
-      <section className="grid gap-4 lg:grid-cols-2">
+      <Suspense
+        fallback={
+          <section className="panel space-y-3 p-5" aria-busy="true">
+            <div className="skeleton h-4 w-28" />
+            <div className="skeleton h-10 w-3/4" />
+            <div className="skeleton h-24 w-full" />
+          </section>
+        }
+      >
+        <CountryHome />
+      </Suspense>
+
+      <section className="grid items-start gap-4 lg:grid-cols-2">
         <article className="panel overflow-hidden">
           <div className="grid sm:grid-cols-2">
             {/* Verified McDonald's photos from Wikimedia Commons. */}
@@ -77,7 +92,7 @@ export default function HomePage() {
         </article>
 
         {nextOpening ? (
-          <article className="panel flex flex-col justify-between p-5">
+          <article className="panel flex flex-col p-5">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">Next dated opening</p>
               <div className="mt-3 flex items-start gap-3">
@@ -109,6 +124,7 @@ export default function HomePage() {
                 path={comingPath(nextOpening.brandSlug, nextOpening.code)}
                 label="Send this opening"
               />
+              <AddToCalendar item={nextOpening} />
             </div>
           </article>
         ) : null}

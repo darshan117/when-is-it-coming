@@ -63,8 +63,8 @@ async function searchOverpass(lat: number, lng: number, brand: string) {
   const query = `
     [out:json][timeout:20];
     (
-      node["name"~"${name}",i](around:12000,${lat},${lng});
-      way["name"~"${name}",i](around:12000,${lat},${lng});
+      node["amenity"~"fast_food|restaurant|cafe"]["name"~"${name}",i](around:12000,${lat},${lng});
+      way["amenity"~"fast_food|restaurant|cafe"]["name"~"${name}",i](around:12000,${lat},${lng});
     );
     out center 20;
   `;
@@ -93,11 +93,13 @@ async function searchOverpass(lat: number, lng: number, brand: string) {
     const pointLat = element.lat ?? element.center?.lat;
     const pointLng = element.lon ?? element.center?.lon;
     if (pointLat == null || pointLng == null) continue;
+    const placeName = element.tags?.name ?? brand;
+    if (!isLikelyRestaurant(placeName)) continue;
     const street = [element.tags?.['addr:housenumber'], element.tags?.['addr:street']].filter(Boolean).join(' ');
     const address = [street, element.tags?.['addr:city']].filter(Boolean).join(', ');
     results.push({
       id: String(element.id),
-      name: element.tags?.name ?? brand,
+      name: placeName,
       lat: pointLat,
       lng: pointLng,
       address: address || undefined,
@@ -113,7 +115,7 @@ async function searchNominatim(lat: number, lng: number, brand: string) {
   const url = new URL('https://nominatim.openstreetmap.org/search');
   url.searchParams.set('q', brandSearchName(brand));
   url.searchParams.set('format', 'jsonv2');
-  url.searchParams.set('limit', '12');
+  url.searchParams.set('limit', '20');
   url.searchParams.set('viewbox', `${lng - delta},${lat + delta},${lng + delta},${lat - delta}`);
   url.searchParams.set('bounded', '1');
 
@@ -132,9 +134,12 @@ async function searchNominatim(lat: number, lng: number, brand: string) {
     lat: string;
     lon: string;
     name?: string;
+    category?: string;
+    type?: string;
   }>;
 
   return payload
+    .filter((item) => isLikelyRestaurant(item.name || item.display_name, item.category, item.type))
     .map((item) => {
       const pointLat = Number(item.lat);
       const pointLng = Number(item.lon);
@@ -149,6 +154,17 @@ async function searchNominatim(lat: number, lng: number, brand: string) {
     })
     .sort((a, b) => a.distanceKm - b.distanceKm)
     .slice(0, 12);
+}
+
+function isLikelyRestaurant(name: string, category?: string, type?: string) {
+  const haystack = `${name} ${category ?? ''} ${type ?? ''}`.toLowerCase();
+  if (/(ronald mcdonald house|mcdonald house charities|house charities|\bcharity\b|\bfoundation\b|headquarters|corporate office)/.test(haystack)) {
+    return false;
+  }
+  if (category && !['amenity', 'shop', 'building'].includes(category) && type && !['fast_food', 'restaurant', 'cafe'].includes(type)) {
+    return false;
+  }
+  return true;
 }
 
 function shortenAddress(value: string) {

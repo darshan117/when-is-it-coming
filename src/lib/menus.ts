@@ -24,11 +24,19 @@ export interface MenuAbsence {
   sourceUrl: string;
 }
 
+export interface MenuDietaryCallout {
+  label: string;
+  notes: string;
+  sourceLabel: string;
+  sourceUrl: string;
+}
+
 export interface MenuMarket {
   code: string;
   country: string;
   items: MenuItem[];
   missing: MenuAbsence[];
+  dietary?: MenuDietaryCallout[];
 }
 
 export interface MenuDuel {
@@ -41,6 +49,8 @@ export interface MenuBrandGuide {
   slug: string;
   name: string;
   hook: string;
+  logo: string;
+  color: string;
   markets: MenuMarket[];
   duels: MenuDuel[];
 }
@@ -55,6 +65,8 @@ export const menuBrands: MenuBrandGuide[] = [
     slug: 'mcdonalds',
     name: "McDonald's",
     hook: "The same golden arches do not mean the same order. India lists potato-tikki and chicken Maharaja Macs. Canada lists poutine. Japan lists a Teriyaki McBurger.",
+    logo: '/logos/mcdonalds.svg',
+    color: '#DA291C',
     markets: [
       {
         code: 'US',
@@ -131,6 +143,14 @@ export const menuBrands: MenuBrandGuide[] = [
           {
             name: 'Beef Big Mac',
             notes: 'The official India site lists McAloo Tikki, Veg Maharaja Mac, and Chicken Maharaja Mac. A beef Big Mac is not among those listed burgers.',
+            sourceLabel: "McDonald's India",
+            sourceUrl: 'https://mcdindia.com/',
+          },
+        ],
+        dietary: [
+          {
+            label: 'Vegetarian and beef-free India menu',
+            notes: 'Official India pages list McAloo Tikki and Veg Maharaja Mac as vegetarian burgers, plus Chicken Maharaja Mac. Those pages do not list a beef Big Mac.',
             sourceLabel: "McDonald's India",
             sourceUrl: 'https://mcdindia.com/',
           },
@@ -264,6 +284,8 @@ export const menuBrands: MenuBrandGuide[] = [
     slug: 'taco-bell',
     name: 'Taco Bell',
     hook: 'The US Crunchwrap Supreme is a beef fold. The UK version can be chicken or black beans. India lists a star-shaped paneer Crunch Wrap.',
+    logo: '/logos/taco-bell.svg',
+    color: '#6B2D91',
     markets: [
       {
         code: 'US',
@@ -316,6 +338,14 @@ export const menuBrands: MenuBrandGuide[] = [
             sourceUrl: 'https://www.tacobell.co.uk/products/crunchwrap-supreme/',
           },
         ],
+        dietary: [
+          {
+            label: 'UK vegetarian filling option',
+            notes: 'Official UK Crunchwrap Supreme page lists black beans as one of three fillings, alongside seasoned beef and grilled chicken.',
+            sourceLabel: 'Taco Bell UK',
+            sourceUrl: 'https://www.tacobell.co.uk/products/crunchwrap-supreme/',
+          },
+        ],
       },
       {
         code: 'IN',
@@ -348,6 +378,14 @@ export const menuBrands: MenuBrandGuide[] = [
             sourceUrl: 'https://www.tacobell.co.in/classic-vegstar-wrap.html',
           },
         ],
+        dietary: [
+          {
+            label: 'Paneer and vegetarian India options',
+            notes: 'Official India pages list Classic Crunch Wrap Veg with diced paneer, and Crunchy Taco Wheat Pinto Bean as a vegetarian taco.',
+            sourceLabel: 'Taco Bell India Classic Crunch Wrap Veg',
+            sourceUrl: 'https://www.tacobell.co.in/classic-vegstar-wrap.html',
+          },
+        ],
       },
     ],
     duels: [
@@ -360,6 +398,8 @@ export const menuBrands: MenuBrandGuide[] = [
     slug: 'kfc',
     name: 'KFC',
     hook: 'The US still sells Original Recipe chicken by the piece. India lists a Veg Zinger. Japan turns Christmas into a reserved Party Barrel.',
+    logo: '/logos/kfc.svg',
+    color: '#E4002B',
     markets: [
       {
         code: 'US',
@@ -411,6 +451,14 @@ export const menuBrands: MenuBrandGuide[] = [
             sourceUrl: 'https://online.kfc.co.in/menu/veg',
           },
         ],
+        dietary: [
+          {
+            label: 'India vegetarian Zinger',
+            notes: 'Official India veg menu lists the Veg Zinger Burger as “OG Veg Zinger – burgered to perfection.”',
+            sourceLabel: 'KFC India veg menu',
+            sourceUrl: 'https://online.kfc.co.in/menu/veg',
+          },
+        ],
       },
       {
         code: 'JP',
@@ -420,7 +468,7 @@ export const menuBrands: MenuBrandGuide[] = [
             id: 'jp-party-barrel',
             name: 'Christmas Party Barrel Original',
             kind: 'seasonal',
-            notes: 'KFC Japan’s 11 November 2026 release: Party Barrel Original with 8 Original Chicken pieces, mac and cheese gratin, and chocolate mousse cake. Pickup ran 19–25 December 2026.',
+            notes: 'KFC Japan’s 11 November 2026 release: Party Barrel Original with 8 Original Chicken pieces, mac and cheese gratin, and chocolate mousse cake. Pickup ran 19–25 December 2026, so that 2026 window has ended.',
             sourceLabel: 'KFC Japan news release',
             sourceUrl: 'https://japan.kfc.co.jp/news_release/8191',
             photoNote: 'No verified photo of the 2026 Party Barrel was available.',
@@ -446,6 +494,8 @@ export const menuBrands: MenuBrandGuide[] = [
     slug: 'starbucks',
     name: 'Starbucks',
     hook: 'Japan’s official menu currently lists a Potato Soupuccino and a Matcha Tiramisu Frappuccino. The US chai list is a different set of drinks.',
+    logo: '/logos/starbucks.svg',
+    color: '#00704A',
     markets: [
       {
         code: 'US',
@@ -526,6 +576,8 @@ export const menuBrands: MenuBrandGuide[] = [
     slug: 'jollibee',
     name: 'Jollibee',
     hook: 'Chickenjoy and Jolly Spaghetti travel with the brand. The UK menu also lists a Jolly Hotdog, which the US menu categories do not.',
+    logo: '/logos/jollibee.svg',
+    color: '#E31837',
     markets: [
       {
         code: 'PH',
@@ -625,6 +677,272 @@ export const menuBrands: MenuBrandGuide[] = [
     duels: [
       { left: 'PH', right: 'US', tease: 'Home-market Chickenjoy versus the US menu' },
       { left: 'US', right: 'GB', tease: 'US Palabok listing versus UK Jolly Hotdog' },
+    ],
+  },
+  {
+    slug: 'burger-king',
+    name: 'Burger King',
+    hook: 'The US Whopper is a flame-grilled beef sandwich. The UK lists a Plant-Based Whopper. Official India restaurant pages promote a Veg Whopper.',
+    logo: '/logos/burger-king.svg',
+    color: '#D62300',
+    markets: [
+      {
+        code: 'US',
+        country: 'United States',
+        items: [
+          {
+            id: 'us-whopper',
+            name: 'Whopper',
+            kind: 'signature',
+            notes: 'Official Burger King US burgers page: the flagship Whopper Sandwich uses 1/4 lb of savory flame-grilled beef, with onions, tomatoes, pickles, and mayonnaise. Prepared to order.',
+            sourceLabel: 'Burger King US Our Burgers',
+            sourceUrl: 'https://www.bk.com/our-burgers',
+            photoNote: 'No verified US Whopper photo is used here, so this card stays with the official listing.',
+          },
+        ],
+        missing: [
+          {
+            name: 'Plant-Based Whopper or Veg Whopper',
+            notes: 'The official US burgers page describes the Whopper as a flame-grilled beef sandwich. It does not list the UK Plant-Based Whopper or the India Veg Whopper.',
+            sourceLabel: 'Burger King US Our Burgers',
+            sourceUrl: 'https://www.bk.com/our-burgers',
+          },
+        ],
+      },
+      {
+        code: 'GB',
+        country: 'United Kingdom',
+        items: [
+          {
+            id: 'gb-plant-whopper',
+            name: 'Plant-Based Whopper',
+            kind: 'local-twist',
+            notes: 'Official UK plant-based page: a flame-grilled soy-based patty topped with tomatoes, lettuce, vegan mayo, pickles, ketchup, and onions on a sesame seed bun. It is cooked on the same broiler as the beef Whopper.',
+            sourceLabel: 'Burger King UK plant-based menu',
+            sourceUrl: 'https://www.burgerking.co.uk/vegan-and-vegetarian',
+            photoNote: 'No verified UK Plant-Based Whopper photo was available.',
+          },
+          {
+            id: 'gb-bean-burger',
+            name: 'Ultimate Bean Burger',
+            kind: 'exclusive',
+            notes: 'Official UK plant-based page lists The Ultimate Bean Burger as vegetarian: a black bean patty with vegetables, cheese, mayo, fried onions, lettuce, tomatoes, and ketchup. It can be ordered without dairy cheese.',
+            sourceLabel: 'Burger King UK plant-based menu',
+            sourceUrl: 'https://www.burgerking.co.uk/vegan-and-vegetarian',
+            photoNote: 'No verified photo of the UK Ultimate Bean Burger was available.',
+          },
+        ],
+        missing: [
+          {
+            name: 'India Veg Whopper as the UK headline',
+            notes: 'The official UK plant-based page leads with Plant-Based Whopper, Vegan Royale, and Ultimate Bean Burger. It does not list an India-style Veg Whopper.',
+            sourceLabel: 'Burger King UK plant-based menu',
+            sourceUrl: 'https://www.burgerking.co.uk/vegan-and-vegetarian',
+          },
+        ],
+        dietary: [
+          {
+            label: 'UK plant-based and vegetarian burgers',
+            notes: 'Official UK pages list Plant-Based Whopper, Vegan Royale, and Ultimate Bean Burger. The Plant-Based Whopper is cooked on the same broiler as the beef Whopper, so it is not Vegan Society certified.',
+            sourceLabel: 'Burger King UK plant-based menu',
+            sourceUrl: 'https://www.burgerking.co.uk/vegan-and-vegetarian',
+          },
+        ],
+      },
+      {
+        code: 'IN',
+        country: 'India',
+        items: [
+          {
+            id: 'in-veg-whopper',
+            name: 'Veg Whopper',
+            kind: 'local-twist',
+            notes: 'Official Burger King India restaurant pages promote the Veg Whopper as an India menu item, including store posts that say “Grab Veg Whopper at your nearest BK store.” Those official India pages do not describe the US beef Whopper as the India default.',
+            sourceLabel: 'Burger King India official restaurant page',
+            sourceUrl: 'https://stores.burgerking.in/burger-king-fast-food-restaurant-wcr-road-bengaluru-179275/TimelineDetails/316211',
+            photoNote: 'No verified photo of the India Veg Whopper was available.',
+          },
+        ],
+        missing: [
+          {
+            name: 'US beef Whopper as the India default listing',
+            notes: 'Official Burger King India restaurant pages promote Veg Whopper and Chicken Whopper. Those pages used here do not present the US beef Whopper as the India headline sandwich.',
+            sourceLabel: 'Burger King India official restaurant timeline',
+            sourceUrl: 'https://stores.burgerking.in/burger-king-fast-food-restaurant-swami-vivekananda-road-bengaluru-179441/Timeline?page=38',
+          },
+        ],
+        dietary: [
+          {
+            label: 'India Veg Whopper',
+            notes: 'Official Burger King India restaurant pages advertise Veg Whopper alongside Chicken Whopper. This comparison uses those official India pages rather than a third-party menu reprint.',
+            sourceLabel: 'Burger King India official restaurant timeline',
+            sourceUrl: 'https://stores.burgerking.in/burger-king-fast-food-restaurant-swami-vivekananda-road-bengaluru-179441/Timeline?page=38',
+          },
+        ],
+      },
+    ],
+    duels: [
+      { left: 'US', right: 'IN', tease: 'US beef Whopper versus India Veg Whopper' },
+      { left: 'US', right: 'GB', tease: 'US beef Whopper versus UK Plant-Based Whopper' },
+      { left: 'GB', right: 'IN', tease: 'UK plant-based Whopper versus India Veg Whopper' },
+    ],
+  },
+  {
+    slug: 'popeyes',
+    name: 'Popeyes',
+    hook: 'The US menu is built around the Classic Chicken Sandwich. India lists a Cajun Veg Burger and says veg and non-veg use separate workstations.',
+    logo: '/logos/popeyes.svg',
+    color: '#F15A22',
+    markets: [
+      {
+        code: 'US',
+        country: 'United States',
+        items: [
+          {
+            id: 'us-chicken-sandwich',
+            name: 'Classic Chicken Sandwich',
+            kind: 'signature',
+            notes: 'Official US sandwiches list: Classic crispy chicken fillet on brioche, with pickles and mayo.',
+            sourceLabel: 'Popeyes US menu',
+            sourceUrl: 'https://www.popeyes.com/menu/section/',
+            photoNote: 'No verified photo of the US Classic Chicken Sandwich was available.',
+          },
+        ],
+        missing: [
+          {
+            name: 'Cajun Veg Burger',
+            notes: 'The official US menu fetched for this comparison lists chicken sandwiches, signature chicken, tenders, and sides. It does not list a Cajun Veg Burger.',
+            sourceLabel: 'Popeyes US menu',
+            sourceUrl: 'https://www.popeyes.com/menu/section/',
+          },
+        ],
+      },
+      {
+        code: 'IN',
+        country: 'India',
+        items: [
+          {
+            id: 'in-cajun-veg',
+            name: 'Cajun Veg Burger',
+            kind: 'exclusive',
+            notes: 'Official Popeyes India homepage lists the Cajun Veg Burger: “Our crispy and utterly delicious Cajun Veg Burger is what dreams are made of.” The same homepage also lists The Chicken Sandwich and Popeyes Signature Chicken.',
+            sourceLabel: 'Popeyes India',
+            sourceUrl: 'https://www.popeyes.in/',
+            photoNote: 'No verified photo of the India Cajun Veg Burger was available.',
+          },
+          {
+            id: 'in-chicken-sandwich',
+            name: 'The Chicken Sandwich',
+            kind: 'signature',
+            notes: 'Official Popeyes India homepage lists The Chicken Sandwich as a featured product.',
+            sourceLabel: 'Popeyes India',
+            sourceUrl: 'https://www.popeyes.in/',
+            photoNote: 'No verified India Chicken Sandwich photo was available. The US listing is not reused here.',
+          },
+        ],
+        missing: [
+          {
+            name: 'US Classic Chicken Sandwich name as the India homepage headline',
+            notes: 'Popeyes India highlights The Chicken Sandwich, Signature Chicken, and Cajun Veg Burger. The US menu names the sandwich Classic Chicken Sandwich.',
+            sourceLabel: 'Popeyes India',
+            sourceUrl: 'https://www.popeyes.in/',
+          },
+        ],
+        dietary: [
+          {
+            label: 'India vegetarian burger and separate workstations',
+            notes: 'Official Popeyes India lists a Cajun Veg Burger. The official India FAQ says veg and non-veg products are not made in the same workstation.',
+            sourceLabel: 'Popeyes India FAQ',
+            sourceUrl: 'https://www.popeyes.in/info/faq',
+          },
+        ],
+      },
+    ],
+    duels: [
+      { left: 'US', right: 'IN', tease: 'US chicken sandwich versus India Cajun Veg Burger' },
+    ],
+  },
+  {
+    slug: 'dominos',
+    name: "Domino's",
+    hook: 'The US specialty list is built around pizzas such as Ultimate Pepperoni. India lists Peppy Paneer as a veg pizza with paneer, capsicum, and red paprika.',
+    logo: '/logos/dominos.svg',
+    color: '#0B6BA8',
+    markets: [
+      {
+        code: 'US',
+        country: 'United States',
+        items: [
+          {
+            id: 'us-ultimate-pepperoni',
+            name: 'Ultimate Pepperoni',
+            kind: 'signature',
+            notes: 'Official US specialty pizza list: two layers of pepperoni sandwiched between provolone, Parmesan-Asiago, and mozzarella, then sprinkled with oregano.',
+            sourceLabel: "Domino's US specialty pizzas",
+            sourceUrl: 'https://www.dominos.com/en/menu/specialty',
+            photoNote: 'No verified US Ultimate Pepperoni photo was available.',
+          },
+          {
+            id: 'us-pacific-veggie',
+            name: 'Pacific Veggie',
+            kind: 'signature',
+            notes: 'Official US specialty list: spinach, onions, mushrooms, tomatoes, black olives, feta, provolone, mozzarella, and garlic herb seasoning.',
+            sourceLabel: "Domino's US specialty pizzas",
+            sourceUrl: 'https://www.dominos.com/en/menu/specialty',
+            photoNote: 'No verified US Pacific Veggie photo was available.',
+          },
+        ],
+        missing: [
+          {
+            name: 'Peppy Paneer',
+            notes: 'The official US specialty pizza list fetched for this comparison does not list Peppy Paneer or paneer as a topping.',
+            sourceLabel: "Domino's US specialty pizzas",
+            sourceUrl: 'https://www.dominos.com/en/menu/specialty',
+          },
+        ],
+        dietary: [
+          {
+            label: 'US vegetarian specialty pizza',
+            notes: 'Official US specialty list includes Pacific Veggie, Wisconsin 6-Cheese, and Spinach & Feta. Those US listings do not use paneer.',
+            sourceLabel: "Domino's US specialty pizzas",
+            sourceUrl: 'https://www.dominos.com/en/menu/specialty',
+          },
+        ],
+      },
+      {
+        code: 'IN',
+        country: 'India',
+        items: [
+          {
+            id: 'in-peppy-paneer',
+            name: 'Peppy Paneer',
+            kind: 'exclusive',
+            notes: 'Official Domino’s India product page for Peppy Paneer. Official India store menus describe it as a veg pizza with paneer, capsicum, and red paprika.',
+            sourceLabel: "Domino's India Peppy Paneer",
+            sourceUrl: 'https://www.dominos.co.in/menu/veg-pizzas/peppy-paneer',
+            photoNote: 'No verified photo of Peppy Paneer was available.',
+          },
+        ],
+        missing: [
+          {
+            name: 'Ultimate Pepperoni',
+            notes: 'The official India Peppy Paneer page is a veg pizza listing. It is not the US Ultimate Pepperoni specialty pizza.',
+            sourceLabel: "Domino's India Peppy Paneer",
+            sourceUrl: 'https://www.dominos.co.in/menu/veg-pizzas/peppy-paneer',
+          },
+        ],
+        dietary: [
+          {
+            label: 'India paneer veg pizza',
+            notes: 'Official Domino’s India lists Peppy Paneer under veg pizzas. That is a local paneer adaptation, not a US specialty pizza.',
+            sourceLabel: "Domino's India Peppy Paneer",
+            sourceUrl: 'https://www.dominos.co.in/menu/veg-pizzas/peppy-paneer',
+          },
+        ],
+      },
+    ],
+    duels: [
+      { left: 'US', right: 'IN', tease: 'US Ultimate Pepperoni versus India Peppy Paneer' },
     ],
   },
 ];

@@ -47,7 +47,7 @@ export function countdownLabel(value: string | undefined, now = new Date()) {
   if (days > 1) return `Opens in ${days} days`;
   if (days === 1) return 'Opens tomorrow';
   if (days === 0) return 'Opens today';
-  return `Opened ${Math.abs(days)} days ago`;
+  return `Date passed · ${formatExactDate(value)}`;
 }
 
 export function openedCue(firstOpened?: string, now = new Date()) {

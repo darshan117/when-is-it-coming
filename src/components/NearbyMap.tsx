@@ -1,10 +1,12 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { brands } from '@/lib/data';
+import { brands, cities } from '@/lib/data';
 import { loadGoogleMaps } from '@/lib/load-google-maps';
 import {
   CITY_COORDS,
+  appleMapsDirectionsUrl,
+  googleMapsDirectionsUrl,
   googleMapsSearchUrl,
   haversineKm,
   osmEmbedUrl,
@@ -13,17 +15,20 @@ import {
 
 const DEFAULT_BRAND = 'Taco Bell';
 const DEFAULT_CITY = 'cologne';
+const QUICK_BRANDS = ['Taco Bell', "McDonald's", 'KFC', 'Starbucks', 'Popeyes', 'Chipotle'];
 
 export function NearbyMap({ googleMapsConfigured }: { googleMapsConfigured: boolean }) {
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY?.trim();
   const mapsLive = Boolean(googleMapsConfigured && apiKey);
 
   const [brand, setBrand] = useState(DEFAULT_BRAND);
+  const [brandQuery, setBrandQuery] = useState('');
   const [query, setQuery] = useState('Cologne, Germany');
   const [lat, setLat] = useState(CITY_COORDS[DEFAULT_CITY].lat);
   const [lng, setLng] = useState(CITY_COORDS[DEFAULT_CITY].lng);
   const [label, setLabel] = useState('Cologne, Germany');
   const [results, setResults] = useState<PlaceResult[]>([]);
+  const [sort, setSort] = useState<'distance' | 'name'>('distance');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [mapsError, setMapsError] = useState<string | null>(null);
@@ -31,8 +36,20 @@ export function NearbyMap({ googleMapsConfigured }: { googleMapsConfigured: bool
   const mapRef = useRef<google.maps.Map | null>(null);
   const markersRef = useRef<google.maps.Marker[]>([]);
 
-  const closest = results[0];
+  const sortedResults = useMemo(() => {
+    const copy = [...results];
+    if (sort === 'name') return copy.sort((a, b) => a.name.localeCompare(b.name) || a.distanceKm - b.distanceKm);
+    return copy.sort((a, b) => a.distanceKm - b.distanceKm);
+  }, [results, sort]);
+  const closest = sortedResults[0] ?? results[0];
   const downeyEasterEgg = /downey/i.test(query) || /downey/i.test(label);
+
+  const brandOptions = useMemo(() => {
+    const needle = brandQuery.trim().toLowerCase();
+    const names = brands.map((item) => item.name);
+    if (!needle) return names;
+    return names.filter((name) => name.toLowerCase().includes(needle));
+  }, [brandQuery]);
 
   async function searchNearby(nextLat: number, nextLng: number, nextBrand: string, nextLabel: string) {
     setLoading(true);
@@ -63,7 +80,7 @@ export function NearbyMap({ googleMapsConfigured }: { googleMapsConfigured: bool
     }
   }
 
-  async function geocodeAndSearch(address: string) {
+  async function geocodeAndSearch(address: string, nextBrand = brand) {
     setLoading(true);
     setError(null);
     try {
@@ -72,7 +89,8 @@ export function NearbyMap({ googleMapsConfigured }: { googleMapsConfigured: bool
       const payload = (await response.json()) as { results: Array<{ label: string; lat: number; lng: number }> };
       const hit = payload.results[0];
       if (!hit) throw new Error('No matching location');
-      await searchNearby(hit.lat, hit.lng, brand, hit.label);
+      setQuery(address);
+      await searchNearby(hit.lat, hit.lng, nextBrand, hit.label);
     } catch (err) {
       setLoading(false);
       setError(err instanceof Error ? err.message : 'Could not find that location');
@@ -94,6 +112,20 @@ export function NearbyMap({ googleMapsConfigured }: { googleMapsConfigured: bool
         setError('Location permission was denied. Enter a city or address instead.');
       },
     );
+  }
+
+  function chooseCity(slug: string) {
+    const city = cities.find((item) => item.slug === slug);
+    const coords = CITY_COORDS[slug];
+    if (!city || !coords) return;
+    const nextLabel = `${city.name}, ${city.country}`;
+    setQuery(nextLabel);
+    void searchNearby(coords.lat, coords.lng, brand, nextLabel);
+  }
+
+  function chooseBrand(nextBrand: string) {
+    setBrand(nextBrand);
+    void searchNearby(lat, lng, nextBrand, label);
   }
 
   useEffect(() => {
@@ -170,8 +202,6 @@ export function NearbyMap({ googleMapsConfigured }: { googleMapsConfigured: bool
     };
   }, [apiKey, label, lat, lng, mapsLive, results]);
 
-  const brandOptions = useMemo(() => brands.map((item) => item.name), []);
-
   return (
     <div className="space-y-4">
       <div className={`panel p-4 text-sm ${mapsLive && !mapsError ? 'border-accent/50' : ''}`}>
@@ -181,22 +211,62 @@ export function NearbyMap({ googleMapsConfigured }: { googleMapsConfigured: bool
           </p>
         ) : (
           <p>
-            Google Maps is not live. Set <code className="font-mono text-accent">NEXT_PUBLIC_GOOGLE_MAPS_API_KEY</code> and rebuild to enable the Google map.
-            Nearby search still works with a free OpenStreetMap fallback, and every result can open in Google Maps.
+            Nearby search is running on the OpenStreetMap fallback. Pick a brand and city, then open directions in Google Maps or Apple Maps for any result.
           </p>
         )}
         {mapsError ? <p className="mt-2 text-accent">{mapsError}</p> : null}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
+      <div className="flex gap-2 overflow-x-auto pb-1">
+        {QUICK_BRANDS.map((name) => (
+          <button
+            key={name}
+            type="button"
+            onClick={() => chooseBrand(name)}
+            className={`shrink-0 px-3 py-1.5 text-xs font-semibold ${
+              brand === name ? 'bg-accent text-[var(--accent-ink)]' : 'border border-line bg-card'
+            }`}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+
+      <div className="flex gap-2 overflow-x-auto pb-1">
+        {cities.map((city) => (
+          <button
+            key={city.slug}
+            type="button"
+            onClick={() => chooseCity(city.slug)}
+            className={`shrink-0 px-3 py-1.5 text-xs font-semibold ${
+              label.startsWith(city.name) ? 'bg-accent text-[var(--accent-ink)]' : 'border border-line bg-card'
+            }`}
+          >
+            {city.name}
+          </button>
+        ))}
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
         <div className="panel space-y-3 p-4">
+          <label className="block text-sm font-medium" htmlFor="nearby-brand-search">
+            Filter brands
+          </label>
+          <input
+            id="nearby-brand-search"
+            value={brandQuery}
+            onChange={(event) => setBrandQuery(event.target.value)}
+            placeholder="Type a brand name"
+            className="w-full border border-line bg-background px-3 py-2 text-sm outline-none ring-accent/40 focus:ring-2"
+          />
+
           <label className="block text-sm font-medium" htmlFor="nearby-brand">
             Brand
           </label>
           <select
             id="nearby-brand"
             value={brand}
-            onChange={(event) => setBrand(event.target.value)}
+            onChange={(event) => chooseBrand(event.target.value)}
             className="w-full border border-line bg-background px-3 py-2 text-sm outline-none ring-accent/40 focus:ring-2"
           >
             {brandOptions.map((name) => (
@@ -213,6 +283,9 @@ export function NearbyMap({ googleMapsConfigured }: { googleMapsConfigured: bool
             id="nearby-location"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter') void geocodeAndSearch(query);
+            }}
             className="w-full border border-line bg-background px-3 py-2 text-sm outline-none ring-accent/40 focus:ring-2"
           />
 
@@ -233,7 +306,20 @@ export function NearbyMap({ googleMapsConfigured }: { googleMapsConfigured: bool
             </button>
           </div>
 
-          <p className="text-sm text-muted">{label}</p>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-sm text-muted">{label}</p>
+            <label className="text-sm">
+              <span className="sr-only">Sort results</span>
+              <select
+                value={sort}
+                onChange={(event) => setSort(event.target.value as 'distance' | 'name')}
+                className="border border-line bg-background px-2 py-1 text-sm"
+              >
+                <option value="distance">Sort by distance</option>
+                <option value="name">Sort by name</option>
+              </select>
+            </label>
+          </div>
           {downeyEasterEgg ? (
             <p className="text-sm text-accent">Downey is where Taco Bell started in 1962. The first restaurant is still the origin story.</p>
           ) : null}
@@ -245,35 +331,53 @@ export function NearbyMap({ googleMapsConfigured }: { googleMapsConfigured: bool
               <div className="skeleton h-16" />
               <div className="skeleton h-16" />
             </div>
-          ) : error ? null : results.length === 0 ? (
+          ) : error ? null : sortedResults.length === 0 ? (
             <p className="text-sm text-muted">No nearby {brand} locations turned up in this radius.</p>
           ) : (
             <ul className="space-y-2">
-              {results.map((place, index) => (
+              {sortedResults.map((place, index) => (
                 <li key={place.id} className="border border-line p-3">
                   <p className="font-medium">
-                    {index === 0 ? 'Closest · ' : ''}
+                    {sort === 'distance' && index === 0 ? 'Closest · ' : ''}
                     {place.name}
                   </p>
                   <p className="text-sm text-muted">
                     {place.distanceKm.toFixed(1)} km
                     {place.address ? ` · ${place.address}` : ''}
                   </p>
-                  <a
-                    href={googleMapsSearchUrl(place.name, place.lat, place.lng)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-1 inline-flex text-sm text-accent hover:underline"
-                  >
-                    Open in Google Maps
-                  </a>
+                  <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm">
+                    <a
+                      href={googleMapsDirectionsUrl(place.lat, place.lng, place.name)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-accent hover:underline"
+                    >
+                      Directions in Google Maps
+                    </a>
+                    <a
+                      href={appleMapsDirectionsUrl(place.lat, place.lng, place.name)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-accent hover:underline"
+                    >
+                      Directions in Apple Maps
+                    </a>
+                    <a
+                      href={googleMapsSearchUrl(place.name, place.lat, place.lng)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-muted hover:text-accent hover:underline"
+                    >
+                      Open place
+                    </a>
+                  </div>
                 </li>
               ))}
             </ul>
           )}
         </div>
 
-        <div className="panel min-h-80 overflow-hidden">
+        <div className="panel min-h-80 self-start overflow-hidden lg:sticky lg:top-24">
           {loading && results.length === 0 ? (
             <div className="skeleton h-[28rem] w-full" />
           ) : mapsLive && !mapsError ? (

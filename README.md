@@ -5,10 +5,12 @@ Fast food and restaurant expansion tracker.
 ## Features
 - Status-first cards with logos, countdowns, and milestone progress
 - City selector with local high-hype arrivals
-- Nearby map: enter a location or use your position to find restaurants such as the closest Taco Bell
-- Menu comparison across countries, with exclusive items, local twists, missing items, and verified photos where they exist
+- Country picker that answers what is open, what is opening next, and which tracked chains have no open listing
+- Nearby map: brand filters, city presets, distance sorting, and directions in Google Maps or Apple Maps
+- Menu comparison across countries, with swap, dietary callouts, exclusive items, local twists, missing items, and verified photos where they exist
 - Shareable links for a specific menu comparison or upcoming opening
-- Filters for status, origin region, and category
+- Add to Calendar actions for dated upcoming openings
+- Filters for status, origin region, category, country, and news-source availability
 - Verified news links on rumored, announced, and coming-soon stories
 - Brand and country pages for the full catalog
 
@@ -20,7 +22,7 @@ The nearby map reads `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`.
 3. Restrict the key by HTTP referrer
 4. Set `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` in Vercel and rebuild
 
-If the key is missing, the map page stays usable with an OpenStreetMap fallback and Google Maps search links. The page labels that fallback clearly.
+If the key is missing, the map page stays usable with an OpenStreetMap fallback, Google Maps directions, and Apple Maps directions. The page labels that fallback clearly.
 
 ## Local development
 ```bash

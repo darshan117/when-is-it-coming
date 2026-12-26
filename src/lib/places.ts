@@ -53,6 +53,23 @@ export function googleMapsSearchUrl(query: string, lat?: number, lng?: number) {
   return `https://www.google.com/maps/search/?${params.toString()}`;
 }
 
+export function googleMapsDirectionsUrl(lat: number, lng: number, label?: string) {
+  const params = new URLSearchParams({
+    api: '1',
+    destination: label ? `${label} @${lat},${lng}` : `${lat},${lng}`,
+  });
+  return `https://www.google.com/maps/dir/?${params.toString()}`;
+}
+
+export function appleMapsDirectionsUrl(lat: number, lng: number, label?: string) {
+  const params = new URLSearchParams({
+    daddr: `${lat},${lng}`,
+    dirflg: 'd',
+  });
+  if (label) params.set('q', label);
+  return `https://maps.apple.com/?${params.toString()}`;
+}
+
 export function osmEmbedUrl(lat: number, lng: number) {
   const delta = 0.02;
   const bbox = `${lng - delta},${lat - delta},${lng + delta},${lat + delta}`;

@@ -3,30 +3,42 @@
 import { useMemo, useState, useSyncExternalStore } from 'react';
 import { ExpansionCard } from '@/components/ExpansionCard';
 import { cities, getNearbyForCountry, type City, type FeedItem } from '@/lib/data';
+import {
+  CITY_EVENT,
+  CITY_STORAGE_KEY,
+  COUNTRY_EVENT,
+  persistCity,
+  readStoredCountry,
+} from '@/lib/country-preference';
 
-const STORAGE_KEY = 'when-is-it-coming:city';
 const DEFAULT_CITY = 'cologne';
 
 function subscribe(onStoreChange: () => void) {
   window.addEventListener('storage', onStoreChange);
-  window.addEventListener('when-is-it-coming:city', onStoreChange);
+  window.addEventListener(CITY_EVENT, onStoreChange);
+  window.addEventListener(COUNTRY_EVENT, onStoreChange);
   return () => {
     window.removeEventListener('storage', onStoreChange);
-    window.removeEventListener('when-is-it-coming:city', onStoreChange);
+    window.removeEventListener(CITY_EVENT, onStoreChange);
+    window.removeEventListener(COUNTRY_EVENT, onStoreChange);
   };
 }
 
 function getCitySlug() {
-  return window.localStorage.getItem(STORAGE_KEY) ?? DEFAULT_CITY;
+  const storedCity = window.localStorage.getItem(CITY_STORAGE_KEY);
+  const storedCountry = readStoredCountry();
+  if (storedCity && cities.some((city) => city.slug === storedCity)) {
+    const city = cities.find((item) => item.slug === storedCity);
+    if (!storedCountry || city?.code === storedCountry) return storedCity;
+  }
+  if (storedCountry) {
+    return cities.find((city) => city.code === storedCountry)?.slug ?? storedCity ?? DEFAULT_CITY;
+  }
+  return storedCity ?? DEFAULT_CITY;
 }
 
 function getServerCitySlug() {
   return DEFAULT_CITY;
-}
-
-function persistCity(slug: string) {
-  window.localStorage.setItem(STORAGE_KEY, slug);
-  window.dispatchEvent(new Event('when-is-it-coming:city'));
 }
 
 export function CityTracker() {
@@ -64,7 +76,6 @@ export function CityTracker() {
   const highlighted = arriving.filter((item) => selectedCity.highlightRegions.includes(item.originRegion));
   const highlightedKeys = new Set(highlighted.map((item) => `${item.brandSlug}-${item.code}`));
   const otherArrivals = arriving.filter((item) => !highlightedKeys.has(`${item.brandSlug}-${item.code}`));
-  const alreadyOpen = nearby.filter((item) => item.status === 'open');
 
   if (!hydrated) {
     return (
@@ -123,11 +134,9 @@ export function CityTracker() {
           empty={highlighted.length > 0 ? `No other tracked brands are marked as arriving in ${selectedCity.country}.` : `No tracked brands are currently marked as arriving in ${selectedCity.country}.`}
           items={highlighted.length > 0 ? otherArrivals : arriving}
         />
-        <NearbyGroup
-          title={`Already open in ${selectedCity.country}`}
-          empty={`No tracked brands are marked open in ${selectedCity.country} yet.`}
-          items={alreadyOpen.slice(0, 8)}
-        />
+        <p className="text-sm text-muted">
+          Already-open brands for {selectedCity.country} are listed in the country view above.
+        </p>
       </div>
     </section>
   );
