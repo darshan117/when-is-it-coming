@@ -377,7 +377,7 @@ export function NearbyMap({ googleMapsConfigured }: { googleMapsConfigured: bool
           )}
         </div>
 
-        <div className="panel min-h-80 overflow-hidden">
+        <div className="panel min-h-80 self-start overflow-hidden lg:sticky lg:top-24">
           {loading && results.length === 0 ? (
             <div className="skeleton h-[28rem] w-full" />
           ) : mapsLive && !mapsError ? (

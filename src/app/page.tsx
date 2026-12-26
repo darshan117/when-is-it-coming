@@ -62,7 +62,7 @@ export default function HomePage() {
         <CountryHome />
       </Suspense>
 
-      <section className="grid gap-4 lg:grid-cols-2">
+      <section className="grid items-start gap-4 lg:grid-cols-2">
         <article className="panel overflow-hidden">
           <div className="grid sm:grid-cols-2">
             {/* Verified McDonald's photos from Wikimedia Commons. */}
@@ -92,7 +92,7 @@ export default function HomePage() {
         </article>
 
         {nextOpening ? (
-          <article className="panel flex flex-col justify-between p-5">
+          <article className="panel flex flex-col p-5">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">Next dated opening</p>
               <div className="mt-3 flex items-start gap-3">

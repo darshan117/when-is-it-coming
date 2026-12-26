@@ -76,7 +76,6 @@ export function CityTracker() {
   const highlighted = arriving.filter((item) => selectedCity.highlightRegions.includes(item.originRegion));
   const highlightedKeys = new Set(highlighted.map((item) => `${item.brandSlug}-${item.code}`));
   const otherArrivals = arriving.filter((item) => !highlightedKeys.has(`${item.brandSlug}-${item.code}`));
-  const alreadyOpen = nearby.filter((item) => item.status === 'open');
 
   if (!hydrated) {
     return (
@@ -135,11 +134,9 @@ export function CityTracker() {
           empty={highlighted.length > 0 ? `No other tracked brands are marked as arriving in ${selectedCity.country}.` : `No tracked brands are currently marked as arriving in ${selectedCity.country}.`}
           items={highlighted.length > 0 ? otherArrivals : arriving}
         />
-        <NearbyGroup
-          title={`Already open in ${selectedCity.country}`}
-          empty={`No tracked brands are marked open in ${selectedCity.country} yet.`}
-          items={alreadyOpen.slice(0, 8)}
-        />
+        <p className="text-sm text-muted">
+          Already-open brands for {selectedCity.country} are listed in the country view above.
+        </p>
       </div>
     </section>
   );

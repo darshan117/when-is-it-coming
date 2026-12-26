@@ -109,7 +109,7 @@ export function CountryHome() {
                 key={code}
                 type="button"
                 onClick={() => choose(code)}
-                className={`px-3 py-1.5 text-sm font-semibold ${
+                className={`min-w-[5.5rem] px-3 py-1.5 text-sm font-semibold ${
                   active ? 'bg-accent text-[var(--accent-ink)]' : 'border border-line bg-background'
                 }`}
               >

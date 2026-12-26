@@ -61,7 +61,7 @@ export function FeedExplorer() {
 
   return (
     <section className="space-y-4">
-      <div className="sticky top-[4.25rem] z-20 -mx-4 border-y border-line bg-[#fff8ee]/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
+      <div className="sticky top-[5.75rem] z-20 -mx-4 border-y border-line bg-[#fff8ee]/95 px-4 py-3 backdrop-blur sm:top-[4.25rem] sm:-mx-6 sm:px-6">
         <label className="sr-only" htmlFor="feed-search">
           Search brands, countries, cities, malls, or statuses
         </label>
