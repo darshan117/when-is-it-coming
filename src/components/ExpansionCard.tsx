@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { AddToCalendar } from '@/components/AddToCalendar';
 import { BrandLogo } from '@/components/BrandLogo';
 import { MilestoneProgress } from '@/components/MilestoneProgress';
 import { SourceList } from '@/components/SourceLink';
@@ -46,6 +47,9 @@ export function ExpansionCard({
           {item.notes ? <p className="mt-2 text-sm leading-6 text-foreground/85">{item.notes}</p> : null}
           {upcoming ? <MilestoneProgress expansion={item} /> : null}
           <SourceList sources={item.sources} />
+          <div className="mt-3">
+            <AddToCalendar item={item} compact />
+          </div>
           <Link href={comingPath(item.brandSlug, item.code)} className="mt-3 inline-flex text-sm font-medium text-accent hover:underline">
             Share this {item.status === 'open' ? 'landing' : 'opening'}
           </Link>

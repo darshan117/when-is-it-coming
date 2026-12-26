@@ -14,7 +14,7 @@ export default function MapPage() {
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">Nearby restaurants</p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight">Find the closest location</h1>
         <p className="mt-2 max-w-2xl text-muted">
-          Enter a city or address, or use your current location. The default search looks for the closest Taco Bell.
+          Filter by brand, jump to a city preset, or search an address. Results sort by distance, and every restaurant has one-click directions in Google Maps and Apple Maps.
         </p>
       </div>
       <NearbyMap googleMapsConfigured={isGoogleMapsConfigured()} />

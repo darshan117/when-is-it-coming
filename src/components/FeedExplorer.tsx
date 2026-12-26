@@ -5,6 +5,7 @@ import { ExpansionCard } from '@/components/ExpansionCard';
 import {
   ORIGIN_LABELS,
   categories,
+  getCountries,
   getFeedItems,
   type ExpansionStatus,
   type OriginRegion,
@@ -16,10 +17,13 @@ const REGIONS: Array<OriginRegion | 'all'> = ['all', 'US', 'Europe', 'Japan', 'G
 
 export function FeedExplorer() {
   const items = useMemo(() => getFeedItems(), []);
+  const countries = useMemo(() => getCountries(), []);
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState<ExpansionStatus | 'all'>('all');
   const [region, setRegion] = useState<OriginRegion | 'all'>('all');
   const [category, setCategory] = useState('all');
+  const [country, setCountry] = useState('all');
+  const [sourcedOnly, setSourcedOnly] = useState(false);
 
   const secretMenu = query.trim().toLowerCase() === 'secret menu';
 
@@ -29,45 +33,76 @@ export function FeedExplorer() {
       .filter((item) => (status === 'all' ? true : item.status === status))
       .filter((item) => (region === 'all' ? true : item.originRegion === region))
       .filter((item) => (category === 'all' ? true : item.category === category))
+      .filter((item) => (country === 'all' ? true : item.code === country))
+      .filter((item) => (sourcedOnly ? Boolean(item.sources?.length) : true))
       .filter((item) => {
         if (!needle || needle === 'secret menu') return true;
-        return (
-          item.brand.toLowerCase().includes(needle) ||
-          item.country.toLowerCase().includes(needle) ||
-          item.category.toLowerCase().includes(needle) ||
-          (item.firstLocation ?? '').toLowerCase().includes(needle) ||
-          (item.notes ?? '').toLowerCase().includes(needle)
-        );
+        const haystack = [
+          item.brand,
+          item.country,
+          item.code,
+          item.category,
+          item.firstLocation ?? '',
+          item.notes ?? '',
+          STATUS_LABELS[item.status],
+          item.status.replace('_', ' '),
+          ...(item.sources ?? []).flatMap((source) => [source.title, source.publisher]),
+        ]
+          .join(' ')
+          .toLowerCase();
+        return haystack.includes(needle);
       })
       .sort((a, b) => {
         const rank = statusOrder(a.status) - statusOrder(b.status);
         if (rank !== 0) return rank;
         return a.brand.localeCompare(b.brand);
       });
-  }, [items, query, status, region, category]);
+  }, [items, query, status, region, category, country, sourcedOnly]);
 
   return (
     <section className="space-y-4">
       <div className="sticky top-[4.25rem] z-20 -mx-4 border-y border-line bg-[#fff8ee]/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
-        <div className="grid gap-2 sm:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,0.8fr))]">
-          <label className="sr-only" htmlFor="feed-search">
-            Search brands, countries, or cities
-          </label>
-          <input
-            id="feed-search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search brand, country, city, or note"
-            className="w-full border border-line bg-card px-3 py-2.5 text-sm outline-none ring-accent/40 focus:ring-2"
-          />
+        <label className="sr-only" htmlFor="feed-search">
+          Search brands, countries, cities, malls, or statuses
+        </label>
+        <input
+          id="feed-search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Search brand, country, city, mall, address, or status"
+          className="w-full border border-line bg-card px-3 py-2.5 text-sm outline-none ring-accent/40 focus:ring-2"
+        />
+
+        <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+          {STATUSES.map((value) => (
+            <button
+              key={value}
+              type="button"
+              onClick={() => setStatus(value)}
+              className={`shrink-0 px-3 py-1.5 text-xs font-semibold ${
+                status === value ? 'bg-accent text-[var(--accent-ink)]' : 'border border-line bg-card'
+              }`}
+            >
+              {value === 'all' ? 'All statuses' : STATUS_LABELS[value]}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={() => setSourcedOnly((value) => !value)}
+            className={`shrink-0 px-3 py-1.5 text-xs font-semibold ${
+              sourcedOnly ? 'bg-accent text-[var(--accent-ink)]' : 'border border-line bg-card'
+            }`}
+          >
+            Has news source
+          </button>
+        </div>
+
+        <div className="mt-2 grid gap-2 sm:grid-cols-3">
           <FilterSelect
-            label="Status"
-            value={status}
-            onChange={(value) => setStatus(value as ExpansionStatus | 'all')}
-            options={STATUSES.map((value) => ({
-              value,
-              label: value === 'all' ? 'All statuses' : STATUS_LABELS[value],
-            }))}
+            label="Country"
+            value={country}
+            onChange={setCountry}
+            options={[{ value: 'all', label: 'All countries' }, ...countries.map((item) => ({ value: item.code, label: item.country }))]}
           />
           <FilterSelect
             label="Origin"

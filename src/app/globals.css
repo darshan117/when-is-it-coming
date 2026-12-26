@@ -41,6 +41,19 @@ body {
   color: var(--foreground);
   font-family: var(--font-ibm-sans), ui-sans-serif, system-ui, sans-serif;
   font-feature-settings: "ss01" on, "kern" on;
+  line-height: 1.5;
+}
+
+select,
+input {
+  min-height: 2.5rem;
+}
+
+@media (max-width: 640px) {
+  main {
+    padding-top: 1.25rem;
+    padding-bottom: 2rem;
+  }
 }
 
 ::selection {

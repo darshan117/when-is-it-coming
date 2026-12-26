@@ -39,7 +39,7 @@ export default async function MenusPage({
           Same brand. Different country. Completely different order.
         </h1>
         <p className="mt-3 max-w-2xl text-base leading-7 text-muted">
-          Pick two countries and look for the exclusive, the local twist, and the item one menu does not list.
+          Built for travelers and foodies: swap countries in one tap, scan dietary and local-adaptation callouts, and look for the exclusive, the local twist, and the item one menu does not list.
           Share the exact comparison. Every claim links to an official source.
         </p>
       </div>

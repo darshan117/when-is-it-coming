@@ -42,6 +42,9 @@ export function MenuCompare({
   const left = getMenuMarket(guide, leftCode);
   const right = getMenuMarket(guide, rightCode);
   const sharePath = menuComparePath(guide.slug, left.code, right.code);
+  const logo = brand?.logo ?? guide.logo;
+  const color = brand?.color ?? guide.color;
+  const brandName = brand?.name ?? guide.name;
 
   const surprises = useMemo(() => {
     return guide.markets.flatMap((market) =>
@@ -62,6 +65,10 @@ export function MenuCompare({
     const next = getMenuBrand(slug);
     const duel = next.duels[0];
     sync(next.slug, duel?.left ?? next.markets[0].code, duel?.right ?? next.markets[1]?.code ?? next.markets[0].code);
+  }
+
+  function swapCountries() {
+    sync(guide.slug, right.code, left.code);
   }
 
   return (
@@ -102,31 +109,36 @@ export function MenuCompare({
         ))}
       </div>
 
-      {brand ? (
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-3">
-            <BrandLogo name={brand.name} src={brand.logo} color={brand.color} size={56} />
-            <div>
-              <h2 className="text-2xl font-semibold tracking-tight">{brand.name}</h2>
-              <p className="max-w-2xl text-sm leading-6 text-muted">{guide.hook}</p>
-            </div>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-3">
+          <BrandLogo name={brandName} src={logo} color={color} size={56} />
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight">{brandName}</h2>
+            <p className="max-w-2xl text-sm leading-6 text-muted">{guide.hook}</p>
           </div>
-          <ShareButton
-            title={`${guide.name}: ${left.country} vs ${right.country}`}
-            text={guide.hook}
-            path={sharePath}
-            label="Send this comparison"
-          />
         </div>
-      ) : null}
+        <ShareButton
+          title={`${guide.name}: ${left.country} vs ${right.country}`}
+          text={guide.hook}
+          path={sharePath}
+          label="Send this comparison"
+        />
+      </div>
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-end">
         <CountrySelect
           label="First country"
           value={left.code}
           markets={guide.markets}
           onChange={(code) => sync(guide.slug, code, right.code === code ? left.code : right.code)}
         />
+        <button
+          type="button"
+          onClick={swapCountries}
+          className="border border-line bg-card px-3 py-2.5 text-sm font-semibold hover:border-accent"
+        >
+          Swap countries
+        </button>
         <CountrySelect
           label="Second country"
           value={right.code}
@@ -221,6 +233,21 @@ function MarketColumn({ market, other }: { market: MenuMarket; other: MenuMarket
         <h3 className="text-2xl font-semibold tracking-tight">{market.country}</h3>
       </div>
       <div className="space-y-4 p-4">
+        {market.dietary?.length ? (
+          <div className="space-y-2">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">Dietary and local adaptation</p>
+            {market.dietary.map((callout) => (
+              <div key={callout.label} className="border border-line bg-background px-3 py-3">
+                <p className="font-semibold">{callout.label}</p>
+                <p className="mt-1 text-sm leading-6 text-muted">{callout.notes}</p>
+                <a href={callout.sourceUrl} className="mt-2 inline-flex text-sm text-accent hover:underline" target="_blank" rel="noopener noreferrer">
+                  {callout.sourceLabel} ↗
+                </a>
+              </div>
+            ))}
+          </div>
+        ) : null}
+
         {market.items.map((item) => (
           <div key={item.id} className="overflow-hidden border border-line">
             <ItemPhoto item={item} />

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { AddToCalendar } from '@/components/AddToCalendar';
 import { BrandLogo } from '@/components/BrandLogo';
 import { MilestoneProgress } from '@/components/MilestoneProgress';
 import { ShareButton } from '@/components/ShareButton';
@@ -90,6 +91,7 @@ export default async function ComingPage({
               path={path}
               label="Send this opening"
             />
+            <AddToCalendar item={item} />
             <Link href={`/brands/${brand.slug}`} className="border border-line px-3 py-2 text-sm font-semibold hover:border-accent">
               Full {brand.name} tracker
             </Link>
